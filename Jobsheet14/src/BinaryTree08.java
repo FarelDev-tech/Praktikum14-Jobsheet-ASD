@@ -163,4 +163,66 @@ public class BinaryTree08 {
             }
         }
     }
+
+    // add rekursif untuk tugas praktikum
+    public void addRekursif(Mahasiswa08 mahasiswa) {
+        root = addRekursifHelper(root, mahasiswa);
+    }
+
+    // add rekursif helper untuk tugas praktikum
+    public Node08 addRekursifHelper(Node08 current, Mahasiswa08 mahasiswa) {
+        if (current == null) {
+            return new Node08(mahasiswa);
+        }
+        if (mahasiswa.ipk < current.mahasiswa.ipk) {
+            current.left = addRekursifHelper(current.left, mahasiswa);
+        } else {
+            current.right = addRekursifHelper(current.right, mahasiswa);
+        }
+        return current;
+    }
+
+    // cari min ipk untuk tugas praktikum
+    public void cariMinIPK() {
+        if (isEmpty()) {
+            System.out.println("Tree kosong");
+            return;
+        }
+        Node08 current = root;
+        while (current.left != null) {
+            current = current.left;
+        }
+        System.out.print("Mahasiswa dengan IPK Terkecil: ");
+        current.mahasiswa.tampilInformasi();
+    }
+
+    // cari max ipk untuk tugas praktikum
+    public void cariMaxIPK() {
+        if (isEmpty()) {
+            System.out.println("Tree kosong");
+            return;
+        }
+        Node08 current = root;
+        while (current.right != null) {
+            current = current.right;
+        }
+        System.out.print("Mahasiswa dengan IPK Terbesar: ");
+        current.mahasiswa.tampilInformasi();
+    }
+
+    // tampil mahasiswa ipk di atas untuk tugas praktikum
+    public void tampilMahasiswaIPKdiAtas(double ipkBatas) {
+        tampilMahasiswaIPKdiAtasHelper(root, ipkBatas);
+    }
+
+    // tampil mahasiswa ipk di atas helper untuk tugas praktikum
+    public void tampilMahasiswaIPKdiAtasHelper(Node08 node, double ipkBatas) {
+        if (node != null) {
+            if (node.mahasiswa.ipk > ipkBatas) {
+                tampilMahasiswaIPKdiAtasHelper(node.left, ipkBatas);
+                node.mahasiswa.tampilInformasi();
+            }
+            tampilMahasiswaIPKdiAtasHelper(node.right, ipkBatas);
+        }
+    }
 }

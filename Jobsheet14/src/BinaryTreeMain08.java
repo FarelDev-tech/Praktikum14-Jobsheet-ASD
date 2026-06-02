@@ -38,5 +38,20 @@ public class BinaryTreeMain08 {
 
         System.out.println("\nDaftar semua mahasiswa setelah penghapusan 1 mahasiswa (in oder traversal):");
         bst.traverseInOrder(bst.root);
+
+        // 1. Uji addRekursif
+        System.out.println("Menambahkan mahasiswa dengan addRekursif: Farel (IPK: 3.90)");
+        bst.addRekursif(new Mahasiswa08("244160299", "Farel", "A", 3.90));
+        System.out.println("Daftar mahasiswa setelah addRekursif (in-order):");
+        bst.traverseInOrder(bst.root);
+
+        // 2. Uji cariMinIPK dan cariMaxIPK
+        System.out.println();
+        bst.cariMinIPK();
+        bst.cariMaxIPK();
+
+        // 3. Uji tampilMahasiswaIPKdiAtas
+        System.out.println("Mahasiswa dengan IPK di atas 3.50:");
+        bst.tampilMahasiswaIPKdiAtas(3.50);
     }
 }
